@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Udemy Progress Tracker",
+  "version": "1.0",
+  "description": "Track your Udemy course progress",
+  
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://www.udemy.com/*",
+    "https://*.supabase.co/*"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://www.udemy.com/course/*/learn/*"],
+      "js": ["env.js", "supabase-config.js", "content.js"]
+    }
+  ]
+}

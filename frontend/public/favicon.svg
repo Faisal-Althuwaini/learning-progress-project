@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#ffffff" stroke="#e5e7eb" stroke-width="8"/>
+  <!-- Graduation cap -->
+  <path d="M256 140 L96 220 L256 300 L416 220 Z" fill="#6366f1"/>
+  <path d="M160 250 L160 340 Q256 400 352 340 L352 250 L256 300 Z" fill="#8b5cf6"/>
+  <rect x="248" y="180" width="16" height="120" fill="#fbbf24"/>
+  <circle cx="256" cy="310" r="12" fill="#fbbf24"/>
+  <!-- Progress bar -->
+  <rect x="136" y="380" width="240" height="24" rx="12" fill="#e5e7eb"/>
+  <rect x="136" y="380" width="180" height="24" rx="12" fill="#22c55e"/>
+  <!-- Checkmark -->
+  <path d="M380 160 L400 180 L440 140" stroke="#22c55e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

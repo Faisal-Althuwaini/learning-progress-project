@@ -1,0 +1,299 @@
+/* ThmanyahSans */
+@font-face {
+  font-family: "ThmanyahSans";
+  src:
+    url("/thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Light.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src:
+    url("/thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Regular.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src:
+    url("/thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Medium.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src:
+    url("/thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Bold.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src:
+    url("/thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Black.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ThmanyahSerifDisplay */
+@font-face {
+  font-family: "ThmanyahSerifDisplay";
+  src:
+    url("/thmanyah_typeface/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Light.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahserifdisplay/otf/thmanyahserifdisplay-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSerifDisplay";
+  src:
+    url("/thmanyah_typeface/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Regular.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahserifdisplay/otf/thmanyahserifdisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSerifDisplay";
+  src:
+    url("/thmanyah_typeface/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Medium.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahserifdisplay/otf/thmanyahserifdisplay-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSerifDisplay";
+  src:
+    url("/thmanyah_typeface/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Bold.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahserifdisplay/otf/thmanyahserifdisplay-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSerifDisplay";
+  src:
+    url("/thmanyah_typeface/thmanyahserifdisplay/woff2/thmanyahserifdisplay-Black.woff2") format("woff2"),
+    url("/thmanyah_typeface/thmanyahserifdisplay/otf/thmanyahserifdisplay-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth;
+    @apply bg-zinc-950;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  body {
+    @apply font-sans antialiased text-zinc-900 dark:text-zinc-100;
+    @apply bg-white dark:bg-zinc-950;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-zinc-100 dark:bg-zinc-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-300 dark:bg-zinc-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-400 dark:bg-zinc-600;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-zinc-900 rounded-2xl shadow-card;
+    @apply border border-zinc-200 dark:border-zinc-800;
+    @apply transition-all duration-300 ease-out;
+    @apply w-full max-w-full overflow-hidden;
+  }
+
+  .card:hover {
+    @apply shadow-card-hover;
+    @apply -translate-y-1;
+  }
+
+  .card-static {
+    @apply bg-white dark:bg-zinc-900 rounded-2xl shadow-card;
+    @apply border border-zinc-200 dark:border-zinc-800;
+    @apply w-full max-w-full overflow-hidden;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5;
+    @apply font-medium text-sm rounded-xl;
+    @apply transition-all duration-200 ease-out;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-zinc-900 dark:bg-white;
+    @apply text-white dark:text-zinc-900;
+    @apply hover:bg-zinc-800 dark:hover:bg-zinc-100;
+    @apply focus:ring-zinc-500;
+    @apply active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply btn bg-zinc-100 dark:bg-zinc-800;
+    @apply text-zinc-700 dark:text-zinc-200;
+    @apply hover:bg-zinc-200 dark:hover:bg-zinc-700;
+    @apply focus:ring-zinc-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-500 text-white;
+    @apply hover:bg-danger-600;
+    @apply focus:ring-danger-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent;
+    @apply text-zinc-600 dark:text-zinc-300;
+    @apply hover:bg-zinc-100 dark:hover:bg-zinc-800;
+    @apply focus:ring-zinc-500;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 text-sm;
+    @apply bg-white dark:bg-zinc-900;
+    @apply border border-zinc-200 dark:border-zinc-700 rounded-xl;
+    @apply text-zinc-900 dark:text-zinc-100;
+    @apply placeholder-zinc-400 dark:placeholder-zinc-500;
+    @apply transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-zinc-900/20 dark:focus:ring-white/20 focus:border-zinc-900 dark:focus:border-white;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5;
+    @apply text-xs font-semibold rounded-full;
+  }
+
+  .badge-success {
+    @apply badge bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-400;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-400;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger-100 text-danger-700 dark:bg-danger-900/30 dark:text-danger-400;
+  }
+
+  .badge-purple {
+    @apply badge bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300;
+  }
+
+  .badge-gray {
+    @apply badge bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    @apply bg-zinc-900 dark:bg-white;
+  }
+
+  .stats-card {
+    @apply relative overflow-hidden;
+  }
+
+  .checkbox-completed {
+    @apply w-5 h-5 rounded-full flex items-center justify-center;
+    @apply transition-all duration-200;
+  }
+
+  .checkbox-completed.checked {
+    @apply bg-zinc-900 dark:bg-white text-white dark:text-zinc-900;
+  }
+
+  .checkbox-completed.unchecked {
+    @apply bg-zinc-200 dark:bg-zinc-800 border-2 border-zinc-300 dark:border-zinc-600;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply text-zinc-900 dark:text-white;
+  }
+
+  .glass {
+    @apply bg-white/80 dark:bg-zinc-950/80 backdrop-blur-lg;
+  }
+
+  /* Hide scrollbar for filter pills on mobile */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

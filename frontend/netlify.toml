@@ -1,0 +1,28 @@
+# Netlify Configuration for Faisal's Learning Hub
+
+[build]
+  # Directory to publish (Vite outputs to 'dist')
+  publish = "dist"
+  
+  # Build command
+  command = "npm run build"
+
+# Redirects for SPA (Single Page Application)
+# All routes should go to index.html for Vue Router to handle
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables — set these in Netlify Dashboard (Site Settings → Environment variables)
+# [build.environment]
+#   VITE_SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co"
+#   VITE_SUPABASE_ANON_KEY = "your-anon-key"
+
+# Headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

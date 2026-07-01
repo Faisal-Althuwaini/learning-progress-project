@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @font-face {
+      font-family: 'ThmanyahSans';
+      src: url('thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Regular.woff2') format('woff2'),
+           url('thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Regular.otf') format('opentype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'ThmanyahSans';
+      src: url('thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Medium.woff2') format('woff2'),
+           url('thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Medium.otf') format('opentype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'ThmanyahSans';
+      src: url('thmanyah_typeface/thmanyahsans/woff2/thmanyahsans-Bold.woff2') format('woff2'),
+           url('thmanyah_typeface/thmanyahsans/otf/thmanyahsans-Bold.otf') format('opentype');
+      font-weight: 700;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      font-family: 'ThmanyahSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #18181b;
+      color: #fafafa;
+    }
+    
+    .header {
+      background: #09090b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #27272a;
+    }
+    
+    .header h2 {
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    
+    .content {
+      padding: 20px;
+    }
+    
+    .course-info {
+      background: #27272a;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #3f3f46;
+    }
+    
+    .course-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fafafa;
+      margin-bottom: 10px;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #3f3f46;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: #fafafa;
+      transition: width 0.3s ease;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-top: 10px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      background: #fafafa;
+      color: #09090b;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'ThmanyahSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    
+    button:hover {
+      background: #e4e4e7;
+      transform: translateY(-1px);
+    }
+    
+    button:active {
+      transform: scale(0.98);
+    }
+    
+    button:disabled {
+      background: #3f3f46;
+      color: #71717a;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    button.secondary {
+      background: #27272a;
+      color: #fafafa;
+      border: 1px solid #3f3f46;
+    }
+    
+    button.secondary:hover {
+      background: #3f3f46;
+    }
+    
+    .status {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      font-size: 13px;
+      text-align: center;
+    }
+    
+    .status.success {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    
+    .status.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    
+    .status.info {
+      background: rgba(250, 250, 250, 0.1);
+      color: #d4d4d8;
+      border: 1px solid #3f3f46;
+    }
+    
+    .not-on-course {
+      text-align: center;
+      padding: 20px;
+      color: #71717a;
+      font-size: 13px;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #71717a;
+    }
+    
+    .overall-stats {
+      background: #09090b;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      color: white;
+      border: 1px solid #27272a;
+    }
+    
+    .overall-stats-title {
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .stats-grid {
+      display: flex;
+      justify-content: space-between;
+      text-align: center;
+    }
+    
+    .stat-item {
+      flex: 1;
+    }
+    
+    .stat-number {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fafafa;
+    }
+    
+    .stat-label {
+      font-size: 10px;
+      color: #71717a;
+      margin-top: 2px;
+    }
+    
+    .stat-completed .stat-number { color: #4ade80; }
+    .stat-progress .stat-number { color: #fafafa; }
+    .stat-notstarted .stat-number { color: #71717a; }
+    
+    .auto-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    
+    .auto-sync-badge.syncing {
+      background: rgba(250, 250, 250, 0.1);
+      color: #fafafa;
+      border: 1px solid #3f3f46;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🎓 متتبع يوديمي</h2>
+    <p>تابع تقدمك في الدورات</p>
+  </div>
+  
+  <div class="content">
+    <!-- Overall Stats Section (always visible) -->
+    <div id="overallStats" class="overall-stats">
+      <div class="overall-stats-title">
+        📊 تقدمك في التعلم
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" id="totalCoursesCount">-</div>
+          <div class="stat-label">المجموع</div>
+        </div>
+        <div class="stat-item stat-completed">
+          <div class="stat-number" id="completedCoursesCount">-</div>
+          <div class="stat-label">مكتملة</div>
+        </div>
+        <div class="stat-item stat-progress">
+          <div class="stat-number" id="inProgressCoursesCount">-</div>
+          <div class="stat-label">قيد التقدم</div>
+        </div>
+        <div class="stat-item stat-notstarted">
+          <div class="stat-number" id="notStartedCoursesCount">-</div>
+          <div class="stat-label">لم تبدأ</div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="loading" class="loading" style="display: none;">
+      جارٍ تحميل بيانات الدورة...
+    </div>
+    
+    <div id="notOnCourse" class="not-on-course" style="display: none;">
+      📚 يرجى زيارة صفحة دورة على يوديمي لتتبع تقدمك.
+    </div>
+    
+    <div id="courseSection" style="display: none;">
+      <div class="course-info">
+        <div class="course-title" id="courseTitle">-</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+        <div class="stats">
+          <span id="lectureStats">0/0 محاضرات</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div id="autoSyncBadge" class="auto-sync-badge" style="display: none;">
+          ⚡ المزامنة التلقائية مفعّلة
+        </div>
+      </div>
+      
+      <button id="scrapeBtn">🔄 مزامنة التقدم</button>
+      <button id="viewDashboard" class="secondary">📊 عرض لوحة التحكم</button>
+    </div>
+    
+    <div id="status"></div>
+  </div>
+  
+  <script src="env.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

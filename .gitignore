@@ -1,0 +1,36 @@
+# Backend (ignored entirely)
+backend/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+
+# Extension config (contains secrets)
+extension/env.js
+
+# Firebase service worker (contains Firebase config — copy from .example.js)
+frontend/public/firebase-messaging-sw.js
+
+# Dependencies
+node_modules/
+
+# Build outputs
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local Supabase
+.supabase/

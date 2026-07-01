@@ -184,6 +184,8 @@ Load the extension in Chrome:
 
 See [supabase/README.md](./supabase/README.md) for deploying the Supabase edge functions and wiring up Resend (email reminders) and Firebase (push notifications).
 
+For push notifications specifically, see [PUSH_NOTIFICATIONS_SETUP.md](./PUSH_NOTIFICATIONS_SETUP.md) for the setup walkthrough and [HOW_PUSH_NOTIFICATIONS_WORK.md](./HOW_PUSH_NOTIFICATIONS_WORK.md) for how the FCM + Supabase Edge Function flow works.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
